@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MediTrack – Medicine Stock Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>MediTrack</h1>
+    <p id="today"></p>
+  </header>
+
+  <main>
+    <section class="stats" aria-label="Stock summary">
+      <button class="stat s-total" data-filter="all"><b id="cTotal">0</b><span>Total medicines</span></button>
+      <button class="stat s-ok" data-filter="available"><b id="cAvail">0</b><span>Available</span></button>
+      <button class="stat s-near" data-filter="near"><b id="cNear">0</b><span>Expiring in 30 days</span></button>
+      <button class="stat s-exp" data-filter="expired"><b id="cExp">0</b><span>Expired</span></button>
+      <button class="stat s-out" data-filter="out"><b id="cOut">0</b><span>Out of stock</span></button>
+    </section>
+
+    <section class="panel">
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search by name, batch or barcode">
+        <select id="filter" aria-label="Filter by status">
+          <option value="all">All medicines</option>
+          <option value="available">Available</option>
+          <option value="near">Near expiry</option>
+          <option value="expired">Expired</option>
+          <option value="out">Out of stock</option>
+        </select>
+        <button id="scanBtn" class="btn">Scan barcode</button>
+        <button id="addBtn" class="btn primary">Add medicine</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Medicine</th><th>Barcode</th><th>Batch</th><th>Qty</th><th>Expiry</th><th>Status</th><th></th></tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p id="empty" class="empty" hidden>No medicines match. Add one or change the filter.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add / edit -->
+  <dialog id="formDlg">
+    <form id="medForm" method="dialog">
+      <h2 id="formTitle">Add medicine</h2>
+      <input type="hidden" id="fId">
+      <label>Name <input id="fName" required></label>
+      <label>Barcode <input id="fCode" required inputmode="numeric"></label>
+      <label>Batch no. <input id="fBatch"></label>
+      <div class="two">
+        <label>Quantity <input id="fQty" type="number" min="0" required></label>
+        <label>Expiry date <input id="fExp" type="date" required></label>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn" id="formCancel">Cancel</button>
+        <button type="submit" class="btn primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Scanner -->
+  <dialog id="scanDlg">
+    <h2>Scan barcode</h2>
+    <video id="video" playsinline muted></video>
+    <p id="scanMsg" class="hint">Point the camera at a barcode.</p>
+    <label>Or type / use a USB scanner
+      <input id="manual" placeholder="Barcode, then press Enter" inputmode="numeric">
+    </label>
+    <div class="actions"><button class="btn" id="scanClose">Close</button></div>
+  </dialog>
+
+  <!-- Scan result -->
+  <dialog id="resultDlg">
+    <h2 id="rName"></h2>
+    <p id="rInfo"></p>
+    <div class="actions">
+      <button class="btn" id="rMinus">Take 1</button>
+      <button class="btn" id="rPlus">Add 1</button>
+      <button class="btn primary" id="rClose">Done</button>
+    </div>
+  </dialog>
+
+  <div id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
